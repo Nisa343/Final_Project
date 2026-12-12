@@ -28,4 +28,16 @@ def main():
     print("Yüklendi, trace:", trace, "start:", start)
 
 
-main()
+def format_output(value, mode):
+    if mode == 0:
+        return format(value, "02X")
+    elif mode == 1:
+        if value >= 128:
+            return str(value-256)
+        return str(value)
+    elif mode == 2:
+        return chr(value)
+
+
+if __name__ == "__main__":
+    main()

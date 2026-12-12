@@ -56,3 +56,15 @@ def load_file(path):
     except UnicodeDecodeError:
         return ["Dosya okunamadı: " + path]
     return errors
+
+
+def snapshot():
+    return cells.copy()
+
+
+def changed(old):
+    result = []
+    for address in range(256):
+        if cells[address] != old[address]:
+            result.append(address)
+    return result

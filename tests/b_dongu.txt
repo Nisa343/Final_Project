@@ -1,1 +1,47 @@
+ Test B1: döngü ile ardışık toplama (sayaç 4'ten 0'a)
+00: 2000 ; R0 <- 00 (döngü bitiş koşulu)
+02: 2104 ; R1 <- 04 (sayaç)
+04: 2200 ; R2 <- 00 (toplam)
+06: 23FF ; R3 <- FF (-1)
+08: B110 ; R1 == R0 ise 10'a atla
+0A: 5221 ; R2 <- R2 + R1
+0C: 5113 ; R1 <- R1 + R3 (R1 - 1)
+0E: B008 ; koşulsuz 08'e dön
+10: 3250 ; [50] <- R2
+12: F200 ; R2'yi onaltılık yazdır
+14: C000 ; HALT
 
+OUTPUT:
+0A                ; F200 komutunun yazdırdığı değer (mode 0 genellikle hex basar; onluk mod ise '10' olabilir)
+
+FINAL STATE:
+HALT at PC=14
+R0=00 R1=00 R2=0A R3=FF R4=00 R5=00 R6=00 R7=00
+R8=00 R9=00 RA=00 RB=00 RC=00 RD=00 RE=00 RF=00
+[50]=0A           ; değeri değişen her bellek hücresi
+
+
+
+Test B2: işaretçi ile okuma/yazma, ROTATE ve XOR
+00: 21A5 ; R1 <- A5 (test verisi)
+02: 3130 ; [30] <- R1
+04: 2230 ; R2 <- 30 (kaynak işaretçi)
+06: D302 ; R3 <- [R2]
+08: A304 ; R3'ü 4 bit sağa döndür
+0A: 24FF ; R4 <- FF (maske)
+0C: 9534 ; R5 <- R3 XOR R4
+0E: 4056 ; R6 <- R5
+10: 2740 ; R7 <- 40 (hedef işaretçi)
+12: E607 ; [R7] <- R6
+14: F601 ; R6'yı işaretli onluk yazdır
+16: C000 ; HALT
+18: C000 ; HALT
+
+OUTPUT:
+-91               ; F601 komutunun yazdırdığı değer (0xA5 = 165 -> 165 - 256 = -91)
+
+FINAL STATE:
+HALT at PC=16
+R0=00 R1=A5 R2=30 R3=5A R4=FF R5=A5 R6=A5 R7=40
+R8=00 R9=00 RA=00 RB=00 RC=00 RD=00 RE=00 RF=00
+[30]=A5 [40]=A5    ; değeri değişen her bellek hücresi

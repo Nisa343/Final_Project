@@ -1,7 +1,3 @@
-"""Vole 8 bit kayan nokta (Brookshear): [1 bit işaret][3 bit üs, excess-4][4 bit mantis]
-Değer = (-1)^s * 0.mmmm * 2^(e-4).  Normalize: mantisin ilk biti 1.  Sıfır = 00000000.
-"""
-
 SIGN_MASK = 0b10000000
 EXP_MASK = 0b01110000
 MANT_MASK = 0b00001111
@@ -36,7 +32,6 @@ def _pack_float8(sign: int, exp: int, mant: int) -> int:
 
 
 def add_float8(a: int, b: int) -> tuple[int, bool]:
-    """Bit düzeyinde iki 8 bitlik Float8 sayıyı toplar -> (sonuç_bits, taşma_oldu_mu)."""
     a &= 0xFF
     b &= 0xFF
 
@@ -54,7 +49,7 @@ def add_float8(a: int, b: int) -> tuple[int, bool]:
     if mant_b == 0:
         return _pack_float8(sign_a, exp_a, mant_a), False
 
-    # Üssü küçük olanın mantisini üs farkı kadar sağa kaydır (kesilen bitler düşer)
+    
     if exp_a > exp_b:
         diff = exp_a - exp_b
         mant_b >>= diff
@@ -69,7 +64,7 @@ def add_float8(a: int, b: int) -> tuple[int, bool]:
     if sign_a == sign_b:
         sign = sign_a
         mant = mant_a + mant_b
-        # Toplam 5 bite taşarsa sağa kaydırıp üssü 1 artır
+        
         if mant > MANT_MASK:
             mant >>= 1
             exp += 1

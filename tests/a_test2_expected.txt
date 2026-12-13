@@ -1,0 +1,15 @@
+Adım	PC	Komut	Ne yapar	                           Sonra
+1	    00: 2090   ; R0 <- 90 (adres olarak kullanılacak)  R[0]=90
+2       02: 2142   ; R1 <- 42 (yazılacak sayı)             R[1]=42
+3       04: E100   ; R1'i, adresi R0'da olan hücreye yaz   [90]=42
+4       06: D200   ; R2 <- adresi R0'da olan hücre         R[2]=42
+5       08: F200   ; R2'yi hex yazdır                      42
+6       0A: C000   ; dur
+
+OUTPUT:
+  42
+FINAL STATE:
+  HALT at PC=0A after 6 steps
+  R0=90 R1=42 R2=42 R3=00 R4=00 R5=00 R6=00 R7=00
+  R8=00 R9=00 RA=00 RB=00 RC=00 RD=00 RE=00 RF=00
+  Changed memory: [90]=42

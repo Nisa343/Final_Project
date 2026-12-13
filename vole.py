@@ -2,6 +2,24 @@ import sys
 import memory
 
 
+def print_final_state(message, registers, old):
+    print("FINAL STATE:")
+    print("  " + message)
+    for start in (0, 8):
+        parts = []
+        for i in range(start, start + 8):
+            parts.append(f"R{i:X}={registers[i]:02X}")
+        print("  " + " ".join(parts))
+    addresses = memory.changed(old)
+    if len(addresses) == 0:
+        print("  Changed memory: none")
+    else:
+        items = []
+        for a in addresses:
+            items.append(f"[{a:02X}]={memory.read(a):02X}")
+        print("  Changed memory: " + " ".join(items))
+
+
 def main():
     args = sys.argv[1:]
     if len(args) == 0:
@@ -22,22 +40,14 @@ def main():
         start = int(value, 16)
     errors = memory.load_file(path)
     if len(errors) > 0:
+        print("LOAD ERRORS:")
         for e in errors:
-            print(e)
+            print("  " + e)
+        print(f"{len(errors)} error(s) found. Program not run.")
         return
     print("Yüklendi, trace:", trace, "start:", start)
 
 
-def format_output(value, mode):
-    if mode == 0:
-        return format(value, "02X")
-    elif mode == 1:
-        if value >= 128:
-            return str(value-256)
-        return str(value)
-    elif mode == 2:
-        return chr(value)
-
-
 if __name__ == "__main__":
+
     main()

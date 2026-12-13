@@ -1,5 +1,6 @@
 import sys
 import memory
+import cpu
 
 
 def print_final_state(message, registers, old):
@@ -45,9 +46,19 @@ def main():
             print("  " + e)
         print(f"{len(errors)} error(s) found. Program not run.")
         return
-    print("Yüklendi, trace:", trace, "start:", start)
+    old = memory.snapshot()
+    machine = cpu.CPU(start, trace)
+    reason = machine.run()
+    print("OUTPUT:")
+    for line in machine.outputs:
+        print("  " + line)
+    if trace:
+        print("TRACE:")
+        for line in machine.trace_lines:
+            print("  " + line)
+    message = f"{reason} after {machine.step_count} steps"
+    print_final_state(message, machine.registers, old)
 
 
 if __name__ == "__main__":
-
     main()

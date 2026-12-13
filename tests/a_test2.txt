@@ -1,0 +1,7 @@
+; test 2: D ve E ile adresi yazmaçtan almak
+00: 2090   ; R0 <- 90 (adres olarak kullanılacak)
+02: 2142   ; R1 <- 42 (yazılacak sayı)
+04: E100   ; R1'i, adresi R0'da olan hücreye yaz
+06: D200   ; R2 <- adresi R0'da olan hücre
+08: F200   ; R2'yi hex yazdır
+0A: C000   ; dur

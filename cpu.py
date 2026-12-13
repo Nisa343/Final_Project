@@ -35,8 +35,8 @@ def op_store_ptr(registers, r, s):
 def op_output(registers, r, mode):
     return format_output(registers[r], mode)
 
-import memory
-import float8
+import memory #13.12.2026
+import float8 #sudenaz.caliskan@istun.edu.tr
 
 
 

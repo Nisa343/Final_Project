@@ -23,19 +23,21 @@ def load_line(line):
     if temiz == "":
         return
     if ":" not in temiz:
-        return "iki nokta yok"
+        return f"missing ':' in '{temiz}'"
     ikili = temiz.split(":")
     if len(ikili) != 2:
-        return "birden fazla iki nokta"
+        return f"too many ':' in '{temiz}'"
     adres = ikili[0].strip()
     deger = ikili[1].strip()
-    if len(deger) not in (2, 4) or not is_hex(deger):
-        return "değer geçersiz"
+    if not is_hex(deger):
+        return f"invalid hex value '{temiz}'"
+    if len(deger) not in (2, 4):
+        return f"invalid value length '{temiz}'"
     if len(adres) != 2 or not is_hex(adres):
-        return "adres geçersiz"
+        return f"invalid address '{temiz}'"
     adres_sayi = int(adres, 16)
     if adres_sayi == 255 and len(deger) == 4:
-        return "değer belleğe sığmıyor"
+        return f"value does not fit in memory '{temiz}'"
     if len(deger) == 2:
         write(adres_sayi, int(deger, 16))
     elif len(deger) == 4:
@@ -50,11 +52,11 @@ def load_file(path):
             for number, line in enumerate(f, 1):
                 error = load_line(line)
                 if error is not None:
-                    errors.append(f"Satır {number}: {error}")
+                    errors.append(f"Line {number}: {error}")
     except OSError:
-        return ["Dosya açılamadı: " + path]
+        return [f"cannot open file '{path}'"]
     except UnicodeDecodeError:
-        return ["Dosya okunamadı: " + path]
+        return [f"cannot read file '{path}'"]
     return errors
 
 

@@ -1,0 +1,6 @@
+; test 1: bir sayiyi belleğe yaz, geri oku, yazdir
+00: 20A5   ; R0 <- A5
+02: 3085   ; [85] <- R0
+04: 1185   ; R1 <- [85]
+06: F101   ; R1'i işaretli onluk yazdır
+08: C000   ; dur

@@ -70,3 +70,38 @@ def changed(old):
         if cells[address] != old[address]:
             result.append(address)
     return result
+
+
+def op_load_mem(registers, r, address):
+    registers[r] = read(address)
+
+
+def op_load_const(registers, r, value):
+    registers[r] = value
+
+
+def op_store(registers, r, address):
+    write(address, registers[r])
+
+
+def op_load_ptr(registers, r, s):
+    registers[r] = read(registers[s])
+
+
+def op_store_ptr(registers, r, s):
+    write(registers[s], registers[r])
+
+
+def format_output(value, mode):
+    if mode == 0:
+        return format(value, "02X")
+    elif mode == 1:
+        if value >= 128:
+            return str(value-256)
+        return str(value)
+    elif mode == 2:
+        return chr(value)
+
+
+def op_output(registers, r, mode):
+    return format_output(registers[r], mode)

@@ -1,11 +1,3 @@
-Adım	PC	Komut	Ne yapar	                           Sonra
-1	    00: 2090   ; R0 <- 90 (adres olarak kullanılacak)  R[0]=90
-2       02: 2142   ; R1 <- 42 (yazılacak sayı)             R[1]=42
-3       04: E100   ; R1'i, adresi R0'da olan hücreye yaz   [90]=42
-4       06: D200   ; R2 <- adresi R0'da olan hücre         R[2]=42
-5       08: F200   ; R2'yi hex yazdır                      42
-6       0A: C000   ; dur
-
 OUTPUT:
   42
 FINAL STATE:

@@ -1,0 +1,5 @@
+; HALT must stop the program, the second print must not run
+00: 2005   ; R0 <- 05
+02: F001   ; print R0 as signed decimal
+04: C000   ; HALT
+06: F001   ; must NOT run

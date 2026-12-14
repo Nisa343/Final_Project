@@ -1,0 +1,9 @@
+Test 2 beklenen sonuçlar
+OUTPUT:
+-91               ; F601 komutunun yazdırdığı değer (0xA5 = 165 -> 165 - 256 = -91)
+
+FINAL STATE:
+HALT at PC=16
+R0=00 R1=A5 R2=30 R3=5A R4=FF R5=A5 R6=A5 R7=40
+R8=00 R9=00 RA=00 RB=00 RC=00 RD=00 RE=00 RF=00
+[30]=A5 [40]=A5    ; değeri değişen her bellek hücresi

@@ -11,14 +11,6 @@
 12: F200 ; R2'yi onaltılık yazdır
 14: C000 ; HALT
 
-OUTPUT:
-0A                ; F200 komutunun yazdırdığı değer (mode 0 genellikle hex basar; onluk mod ise '10' olabilir)
-
-FINAL STATE:
-HALT at PC=14
-R0=00 R1=00 R2=0A R3=FF R4=00 R5=00 R6=00 R7=00
-R8=00 R9=00 RA=00 RB=00 RC=00 RD=00 RE=00 RF=00
-[50]=0A           ; değeri değişen her bellek hücresi
 
 
 
@@ -37,11 +29,3 @@ Test B2: işaretçi ile okuma/yazma, ROTATE ve XOR
 16: C000 ; HALT
 18: C000 ; HALT
 
-OUTPUT:
--91               ; F601 komutunun yazdırdığı değer (0xA5 = 165 -> 165 - 256 = -91)
-
-FINAL STATE:
-HALT at PC=16
-R0=00 R1=A5 R2=30 R3=5A R4=FF R5=A5 R6=A5 R7=40
-R8=00 R9=00 RA=00 RB=00 RC=00 RD=00 RE=00 RF=00
-[30]=A5 [40]=A5    ; değeri değişen her bellek hücresi

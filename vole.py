@@ -56,7 +56,7 @@ def main():
         print("TRACE:")
         for line in machine.trace_lines:
             print("  " + line)
-    message = f"{reason} after {machine.step_count} steps"
+    message = reason
     print_final_state(message, machine.registers, old)
 
 

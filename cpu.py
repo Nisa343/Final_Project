@@ -61,6 +61,17 @@ class CPU:
     def _to_signed8(self, val):
         val &= 0xFF
         return val - 256 if val >= 128 else val
+        
+    def _format_output(self, val, mode):
+        if mode == 0:
+            return f"{val:02X}"
+        if mode == 1:
+            return str(self._to_signed8(val))
+        if mode == 2:
+            return chr(val)
+        if mode == 3:
+            return str(float8.decode_float8(val))
+        raise ValueError(f"geçersiz çıktı modu: {mode}")
 
     def disassemble(self, ir):
         """2 baytlık IR değerini okunabilir komut metnine çevirir."""
@@ -134,19 +145,19 @@ class CPU:
             # 4. EXECUTE
             if opcode == 0x1:
                 # 1RXY: Bellek[XY] -> R (Rol A modülü üzerinden)
-                memory.op_load_mem(self.registers, d1, xy)
+                self.registers[d1] = memory.read(xy)
                 self.registers[d1] &= 0xFF
                 change_info = f"R{d1:X}={self.registers[d1]:02X}"
 
             elif opcode == 0x2:
                 # 2RXY: Sabit XY -> R (Rol A modülü üzerinden)
-                memory.op_load_const(self.registers, d1, xy)
+                self.registers[d1] = xy
                 self.registers[d1] &= 0xFF
                 change_info = f"R{d1:X}={self.registers[d1]:02X}"
 
             elif opcode == 0x3:
                 # 3RXY: R -> Bellek[XY] (Rol A modülü üzerinden)
-                memory.op_store(self.registers, d1, xy)
+                memory.write(xy, self.registers[d1])
                 self.changed_memory.add(xy)
                 change_info = f"[{xy:02X}]={self.registers[d1] & 0xFF:02X}"
 
@@ -169,7 +180,7 @@ class CPU:
             elif opcode == 0x6:
                 # 6RST: S + T 8-bit kayan noktalı toplamı -> R (Rol C modülü)
                 try:
-                    result = float8.add(self.registers[d2], self.registers[d3]) & 0xFF
+                    result = float8.add_float8(self.registers[d2], self.registers[d3])[0] & 0xFF
                     self.registers[d1] = result
                     change_info = f"R{d1:X}={result:02X}"
                 except OverflowError:
@@ -215,20 +226,20 @@ class CPU:
 
             elif opcode == 0xD:
                 # DR0S: Adresi S yazmacında olan hücredeki değeri R'ye yükle
-                memory.op_load_ptr(self.registers, d1, d3)
+                self.registers[d1] = memory.read(self.registers[d3])
                 self.registers[d1] &= 0xFF
                 change_info = f"R{d1:X}={self.registers[d1]:02X}"
 
             elif opcode == 0xE:
                 # ER0S: R değerini adresi S yazmacında olan hücreye yaz
                 target_addr = self.registers[d3] & 0xFF
-                memory.op_store_ptr(self.registers, d1, d3)
+                memory.write(target_addr, self.registers[d1])
                 self.changed_memory.add(target_addr)
                 change_info = f"[{target_addr:02X}]={self.registers[d1] & 0xFF:02X}"
 
             elif opcode == 0xF:
                 # FR0X: R yazmacını X moduna göre yazdır
-                out_str = str(memory.op_output(self.registers, d1, d3))
+                out_str = self._format_output(self.registers[d1], d3)
                 self.outputs.append(out_str)
                 change_info = f"output: {out_str}"
 

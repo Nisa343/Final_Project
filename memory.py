@@ -1,4 +1,6 @@
 import float8
+
+
 cells = [0]*256
 
 
@@ -103,6 +105,8 @@ def format_output(value, mode):
         return chr(value)
     elif mode == 3:
         return str(float8.decode_float8(value))
+    else:
+        raise ValueError("Invalid Value")
 
 
 def op_output(registers, r, mode):

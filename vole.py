@@ -54,8 +54,9 @@ def main():
         print("  " + line)
     if trace:
         print("TRACE:")
+        print("  STEP PC IR    INSTRUCTION            EFFECT")
         for line in machine.trace_lines:
-            print("  " + line)
+            print(line)
     message = reason
     print_final_state(message, machine.registers, old)
 

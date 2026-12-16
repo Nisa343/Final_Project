@@ -1,0 +1,8 @@
+; float add with different signs: -2.5 + 1.0 = -1.5
+00: 21EA   ; R1 <- 1 110 1010 = -2.5
+02: 2258   ; R2 <- 0 101 1000 = 1.0
+04: 6312   ; R3 <- R1 + R2 (float)
+06: F303   ; print R3 as float
+08: F300   ; print R3 as hex
+0A: F301   ; print R3 as signed decimal
+0C: C000
